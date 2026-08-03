@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>칼로리 계산기 - 디자인 시안</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: #f5f5f5;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 40px;
+            color: #333;
+        }
+
+        .mockups-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .mockup-card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            transition: transform 0.2s;
+        }
+
+        .mockup-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+        }
+
+        .mockup-header {
+            padding: 20px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .mockup-header h2 {
+            font-size: 18px;
+            margin-bottom: 8px;
+        }
+
+        .mockup-header p {
+            font-size: 14px;
+            color: #666;
+            line-height: 1.4;
+        }
+
+        .mockup-body {
+            padding: 20px;
+            min-height: 600px;
+            overflow-y: auto;
+            max-height: 700px;
+        }
+
+        /* ===== 시안 1: 미니말 + 사이드바 ===== */
+        .mockup-1 {
+            display: grid;
+            grid-template-columns: 100px 1fr;
+            gap: 0;
+            min-height: 600px;
+        }
+
+        .mockup-1 .sidebar {
+            background: white;
+            border-right: 1px solid #e0e0e0;
+            padding: 16px 0;
+            font-size: 13px;
+        }
+
+        .mockup-1 .sidebar-item {
+            padding: 12px 8px;
+            text-align: center;
+            cursor: pointer;
+            border-left: 3px solid transparent;
+            transition: background 0.2s;
+        }
+
+        .mockup-1 .sidebar-item:first-of-type {
+            background: #f0f4ff;
+            border-left-color: #3b82f6;
+            color: #3b82f6;
+            font-weight: bold;
+        }
+
+        .mockup-1 .sidebar-item:hover {
+            background: #f5f5f5;
+        }
+
+        .mockup-1 .main {
+            padding: 16px;
+        }
+
+        .mockup-1 .stat-box {
+            background: #f9f9f9;
+            border-left: 4px solid #3b82f6;
+            padding: 12px;
+            margin-bottom: 12px;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+
+        .mockup-1 .stat-box .number {
+            font-size: 20px;
+            font-weight: bold;
+            color: #3b82f6;
+        }
+
+        .mockup-1 .progress-bar {
+            background: #e0e0e0;
+            height: 6px;
+            border-radius: 3px;
+            overflow: hidden;
+            margin: 8px 0;
+        }
+
+        .mockup-1 .progress-fill {
+            background: #3b82f6;
+            height: 100%;
+            width: 46%;
+        }
+
+        /* ===== 시안 2: 밝음 + 상단 탭 ===== */
+        .mockup-2 {
+            background: white;
+        }
+
+        .mockup-2 .header-banner {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            color: white;
+            padding: 16px;
+            text-align: center;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .mockup-2 .tabs {
+            display: flex;
+            border-bottom: 1px solid #e0e0e0;
+            padding: 0 16px;
+            font-size: 13px;
+        }
+
+        .mockup-2 .tab {
+            padding: 12px 16px;
+            cursor: pointer;
+            border-bottom: 2px solid transparent;
+            color: #999;
+        }
+
+        .mockup-2 .tab.active {
+            border-bottom-color: #10b981;
+            color: #10b981;
+            font-weight: bold;
+        }
+
+        .mockup-2 .content {
+            padding: 16px;
+        }
+
+        .mockup-2 .big-stat {
+            background: linear-gradient(135deg, #f3f4f6 0%, #e5e7eb 100%);
+            border-radius: 12px;
+            padding: 24px;
+            text-align: center;
+            margin-bottom: 16px;
+        }
+
+        .mockup-2 .big-stat .number {
+            font-size: 36px;
+            font-weight: bold;
+            color: #10b981;
+        }
+
+        .mockup-2 .big-stat .label {
+            font-size: 12px;
+            color: #666;
+            margin-top: 4px;
+        }
+
+        .mockup-2 .progress-bar {
+            background: #e5e7eb;
+            height: 8px;
+            border-radius: 4px;
+            overflow: hidden;
+            margin: 8px 0;
+        }
+
+        .mockup-2 .progress-fill {
+            background: linear-gradient(90deg, #10b981 0%, #f59e0b 100%);
+            height: 100%;
+            width: 46%;
+        }
+
+        .mockup-2 .button {
+            background: #10b981;
+            color: white;
+            border: none;
+            padding: 10px 16px;
+            border-radius: 6px;
+            font-size: 13px;
+            cursor: pointer;
+            margin-right: 8px;
+            margin-top: 12px;
+        }
+
+        .mockup-2 .food-item {
+            display: flex;
+            align-items: center;
+            padding: 8px 0;
+            border-bottom: 1px solid #f0f0f0;
+            font-size: 13px;
+        }
+
+        .mockup-2 .food-item .icon {
+            margin-right: 8px;
+            font-size: 16px;
+        }
+
+        /* ===== 시안 3: 진지함 + 카드 ===== */
+        .mockup-3 {
+            background: #f9fafb;
+        }
+
+        .mockup-3 .header {
+            background: white;
+            padding: 16px;
+            border-bottom: 1px solid #e5e7eb;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .mockup-3 .header h2 {
+            font-size: 16px;
+        }
+
+        .mockup-3 .cards-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            padding: 16px;
+        }
+
+        .mockup-3 .card {
+            background: white;
+            border: 1px solid #e5e7eb;
+            border-left: 4px solid #6366f1;
+            border-radius: 6px;
+            padding: 16px;
+        }
+
+        .mockup-3 .card h3 {
+            font-size: 13px;
+            color: #666;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .mockup-3 .card .number {
+            font-size: 24px;
+            font-weight: bold;
+            color: #6366f1;
+        }
+
+        .mockup-3 .card.full {
+            grid-column: 1 / -1;
+        }
+
+        .mockup-3 .progress-bar {
+            background: #e5e7eb;
+            height: 6px;
+            border-radius: 3px;
+            overflow: hidden;
+            margin: 8px 0;
+        }
+
+        .mockup-3 .progress-fill {
+            background: #6366f1;
+            height: 100%;
+            width: 46%;
+        }
+
+        .mockup-3 .button {
+            background: #6366f1;
+            color: white;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 4px;
+            font-size: 12px;
+            cursor: pointer;
+            margin-right: 8px;
+            margin-top: 12px;
+        }
+
+        /* Mobile */
+        @media (max-width: 768px) {
+            .mockups-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .footer {
+            text-align: center;
+            color: #999;
+            font-size: 12px;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #e0e0e0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎨 칼로리 계산기 - 3가지 디자인 시안</h1>
+
+        <div class="mockups-grid">
+            <!-- 시안 1 -->
+            <div class="mockup-card">
+                <div class="mockup-header">
+                    <h2>1️⃣ 미니말 + 사이드바</h2>
+                    <p>철학: 데이터에 집중, 차분하고 신뢰감 있는 느낌</p>
+                </div>
+                <div class="mockup-body">
+                    <div class="mockup-1">
+                        <div class="sidebar">
+                            <div class="sidebar-item">📝 기록</div>
+                            <div class="sidebar-item">📊 통계</div>
+                            <div class="sidebar-item">💪 스트릭</div>
+                            <div class="sidebar-item">⚙️ 설정</div>
+                        </div>
+                        <div class="main">
+                            <div style="margin-bottom: 16px;">
+                                <strong style="font-size: 14px;">오늘의 섭취량</strong>
+                            </div>
+                            <div class="stat-box">
+                                <span class="number">920</span> kcal
+                                <div class="progress-bar">
+                                    <div class="progress-fill"></div>
+                                </div>
+                                목표: 2,000kcal | 남은 양: 1,080kcal
+                            </div>
+                            <button style="background: #3b82f6; color: white; border: none; padding: 8px 12px; border-radius: 4px; font-size: 12px; width: 100%; cursor: pointer;">+ 음식 추가</button>
+                            <div style="margin-top: 16px; font-size: 12px;">
+                                <strong>최근 기록</strong>
+                                <div style="margin-top: 8px; color: #666;">
+                                    • 08:30 계란말이 (150kcal)<br>
+                                    • 12:00 소고기덮밥 (580kcal)<br>
+                                    • 18:30 밥 1공기 (190kcal)
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 시안 2 -->
+            <div class="mockup-card">
+                <div class="mockup-header">
+                    <h2>2️⃣ 밝음(스포츠) + 상단 탭</h2>
+                    <p>철학: 에너지 넘치는 성취감, 초보자 친화적</p>
+                </div>
+                <div class="mockup-body">
+                    <div class="mockup-2">
+                        <div class="header-banner">
+                            🔥 12일 연속 기록!
+                        </div>
+                        <div class="tabs">
+                            <div class="tab active">기록</div>
+                            <div class="tab">통계</div>
+                            <div class="tab">설정</div>
+                        </div>
+                        <div class="content">
+                            <div class="big-stat">
+                                <div class="number">920</div>
+                                <div class="label">kcal</div>
+                            </div>
+                            <div style="font-size: 12px; margin-bottom: 16px;">
+                                <strong>진행 상황</strong>
+                                <div class="progress-bar">
+                                    <div class="progress-fill"></div>
+                                </div>
+                                목표: 2,000kcal | 남은 양: 1,080kcal
+                            </div>
+                            <button class="button">+ 음식 추가</button>
+                            <button class="button" style="background: #9ca3af;">초기화</button>
+                            <div style="margin-top: 16px; font-size: 12px;">
+                                <strong>최근 기록</strong>
+                                <div class="food-item">
+                                    <span class="icon">🥚</span>
+                                    <span>08:30 계란말이 (150kcal)</span>
+                                </div>
+                                <div class="food-item">
+                                    <span class="icon">🍱</span>
+                                    <span>12:00 소고기덮밥 (580kcal)</span>
+                                </div>
+                                <div class="food-item">
+                                    <span class="icon">🍚</span>
+                                    <span>18:30 밥 1공기 (190kcal)</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 시안 3 -->
+            <div class="mockup-card">
+                <div class="mockup-header">
+                    <h2>3️⃣ 진지함(플로우) + 카드</h2>
+                    <p>철학: 데이터 분석 도구, 정보 시각화 강조</p>
+                </div>
+                <div class="mockup-body">
+                    <div class="mockup-3">
+                        <div class="header">
+                            <h2 style="margin: 0; font-size: 16px;">칼로리 계산기</h2>
+                            <span style="font-size: 16px; cursor: pointer;">⚙️</span>
+                        </div>
+                        <div class="cards-grid">
+                            <div class="card">
+                                <h3>오늘의 섭취</h3>
+                                <div class="number">920</div>
+                                <div style="font-size: 12px; color: #666; margin-top: 4px;">kcal</div>
+                            </div>
+                            <div class="card">
+                                <h3>스트릭</h3>
+                                <div class="number">🔥 12</div>
+                                <div style="font-size: 12px; color: #666; margin-top: 4px;">일 연속</div>
+                            </div>
+                            <div class="card full">
+                                <h3>진행 상황</h3>
+                                <div class="progress-bar">
+                                    <div class="progress-fill"></div>
+                                </div>
+                                <div style="font-size: 12px; color: #666;">목표까지 1,080kcal 남음 (46% 진행)</div>
+                            </div>
+                            <div class="card">
+                                <h3>주간 요약</h3>
+                                <div class="number" style="font-size: 20px;">2,050</div>
+                                <div style="font-size: 11px; color: #666; margin-top: 4px;">평균 일일 섭취</div>
+                                <div class="progress-bar" style="margin-top: 8px;">
+                                    <div class="progress-fill" style="width: 102.5%; background: #ef4444;"></div>
+                                </div>
+                                <div style="font-size: 11px; color: #666; margin-top: 4px;">목표 대비 102% (초과)</div>
+                            </div>
+                            <div class="card">
+                                <h3>최근 기록</h3>
+                                <div style="font-size: 12px; color: #666; line-height: 1.6;">
+                                    • 계란 150kcal<br>
+                                    • 덮밥 580kcal<br>
+                                    • 밥 190kcal
+                                </div>
+                            </div>
+                        </div>
+                        <div style="padding: 16px;">
+                            <button class="button">+ 음식 추가</button>
+                            <button class="button" style="background: #9ca3af;">더보기</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>💡 팁: 각 시안을 클릭하거나 스크롤하며 비교해보세요. 어떤 디자인이 가장 마음에 드나요?</p>
+        </div>
+    </div>
+</body>
+</html>
